@@ -27,6 +27,15 @@
                     </div>
                     <@c.error "post.text"/>
                 </div>
+                <div class="field">
+                    <div class="name">
+                        <label for="tagsText">Tags</label>
+                    </div>
+                    <div class="value">
+                        <input id="tagsText" name="tagsText" value="${post.tagsText!}"/>
+                    </div>
+                    <@c.error "post.tagsText"/>
+                </div>
                 <div class="button-field">
                     <input type="submit" value="Write">
                 </div>

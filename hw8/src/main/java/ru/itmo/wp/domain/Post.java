@@ -12,7 +12,9 @@ import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
 
-/** @noinspection unused*/
+/**
+ * @noinspection unused
+ */
 @Entity
 @Table(indexes = @Index(columnList = "creationTime"))
 public class Post {
@@ -111,5 +113,16 @@ public class Post {
 
     public void addTag(Tag tag) {
         tags.add(tag);
+    }
+
+    @Transient
+    private String tagsText;
+
+    public String getTagsText() {
+        return tagsText;
+    }
+
+    public void setTagsText(String tagsText) {
+        this.tagsText = tagsText;
     }
 }
