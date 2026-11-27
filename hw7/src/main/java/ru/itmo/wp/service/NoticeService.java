@@ -1,5 +1,7 @@
 package ru.itmo.wp.service;
 
+import ru.itmo.wp.form.NoticeCredentials;
+
 import org.springframework.stereotype.Service;
 import ru.itmo.wp.domain.Notice;
 import ru.itmo.wp.repository.NoticeRepository;
@@ -16,5 +18,11 @@ public class NoticeService {
 
     public List<Notice> findAll() {
         return noticeRepository.findAllByOrderByIdDesc();
+    }
+
+    public void add(NoticeCredentials noticeCredentials) {
+        Notice notice = new Notice();
+        notice.setContent(noticeCredentials.getContent().trim());
+        noticeRepository.save(notice);
     }
 }

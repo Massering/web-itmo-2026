@@ -36,6 +36,7 @@
             <ul>
                 <li><a href="<@spring.url '/'/>">Home</a></li>
                 <li><a href="<@spring.url '/users/all'/>">Users</a></li>
+                <li><a href="<@spring.url '/notice/add'/>">Add notice</a></li>
             </ul>
         </nav>
     </header>

@@ -49,3 +49,15 @@
     font-size: 0.75rem;
     margin-left: 12rem;
 }
+
+.form-box .field input {
+    width: 100%;
+}
+
+.form-box .field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: inherit;
+    resize: vertical;
+}
