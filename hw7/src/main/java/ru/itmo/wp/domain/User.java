@@ -28,6 +28,26 @@ public class User {
     @CreationTimestamp
     private Date creationTime;
 
+    private boolean disabled = false;
+
+    private boolean admin = false;
+
+    public boolean isDisabled() {
+        return disabled;
+    }
+
+    public void setDisabled(boolean disabled) {
+        this.disabled = disabled;
+    }
+
+    public boolean isAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(boolean admin) {
+        this.admin = admin;
+    }
+
     public long getId() {
         return id;
     }

@@ -22,3 +22,17 @@
 .datatable tbody tr:nth-child(2n-1) {
     background-color: var(--datatable-dark-cell-color);
 }
+
+.datatable td.action {
+    white-space: nowrap;
+}
+
+.datatable td.action form {
+    margin: 0;
+    display: inline-block;
+}
+
+.datatable td.action input[type="submit"] {
+    padding: 0.1rem 0.5rem;
+    cursor: pointer;
+}

@@ -38,4 +38,8 @@ public class UserService {
     public List<User> findAll() {
         return userRepository.findAllByOrderByIdDesc();
     }
+
+    public void updateDisabled(long id, boolean disabled) {
+        userRepository.updateDisabled(id, disabled);
+    }
 }
