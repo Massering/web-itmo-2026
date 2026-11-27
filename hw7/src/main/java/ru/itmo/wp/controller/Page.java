@@ -1,5 +1,10 @@
 package ru.itmo.wp.controller;
 
+import ru.itmo.wp.domain.Notice;
+import ru.itmo.wp.service.NoticeService;
+
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import ru.itmo.wp.domain.User;
@@ -17,6 +22,14 @@ public class Page {
     @ModelAttribute("user")
     public User getUser(HttpSession httpSession) {
         return userService.findById((Long) httpSession.getAttribute(USER_ID_SESSION_KEY));
+    }
+
+    @Autowired
+    private NoticeService noticeService;
+
+    @ModelAttribute("notices")
+    public List<Notice> getNotices() {
+        return noticeService.findAll();
     }
 
     @ModelAttribute("message")
