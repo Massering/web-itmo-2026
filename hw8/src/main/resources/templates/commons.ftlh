@@ -99,6 +99,15 @@
             <li>Announcement of <a href="#">Codeforces Round #510 (Div. 1)</a></li>
             <li>Announcement of <a href="#">Codeforces Round #510 (Div. 2)</a></li>
         </ul>
+
+        <#if post.tags?has_content>
+            <ul class="tags">
+                <#list post.tags as tag>
+                    <li>${tag.name}</li>
+                </#list>
+            </ul>
+        </#if>
+
         <div class="footer">
             <div class="left">
                 <img src="<@spring.url '/img/voteup.png'/>" title="Vote Up" alt="Vote Up"/>
