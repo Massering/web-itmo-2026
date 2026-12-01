@@ -11,11 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.itmo.wp.domain.Tag;
 import ru.itmo.wp.repository.TagRepository;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Set;
-
-import java.util.List;
+import java.util.*;
 
 @Service
 public class UserService {
@@ -61,13 +57,12 @@ public class UserService {
 
     @Transactional
     public void writePost(User user, Post post, Collection<String> tagNames) {
-        Set<Tag> tags = new HashSet<>();
+        List<Tag> tags = new ArrayList<>();
         for (String name : tagNames) {
             Tag tag = tagRepository.findByName(name)
                     .orElseGet(() -> tagRepository.save(new Tag(name)));
             tags.add(tag);
         }
-
         post.setTags(tags);
         user.addPost(post);
         userRepository.save(user);
