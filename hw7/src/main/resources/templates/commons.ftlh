@@ -47,9 +47,7 @@
                     <div class="header">
                         Notice
                     </div>
-                    <div class="body">
-                        ${notice.content}
-                    </div>
+                    <div class="body">${notice.content}</div>
                     <div class="footer">
                         <span class="creationTime">${notice.creationTime}</span>
                     </div>

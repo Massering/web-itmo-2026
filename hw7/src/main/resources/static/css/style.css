@@ -113,6 +113,7 @@ aside section .header:before {
 
 aside section .body {
     padding: 1rem;
+    white-space: pre-wrap;   /* \n сохраняются, лишние пробелы схлопываются */
 }
 
 aside section .footer {
