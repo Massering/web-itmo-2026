@@ -7,10 +7,10 @@ const EnterOrRegister = ({user, setUser, setPage}) => {
             {user
                 ?
                 <>
-                    {user.login}
+                    <span>{user.name} ({user.login})</span>
                     <a href="#" onClick={(event) => {
-                        setUser(null)
                         event.preventDefault()
+                        setUser(null)
                     }}>
                         Logout
                     </a>
