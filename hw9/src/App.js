@@ -30,6 +30,32 @@ function App({users: usersData, postsData}) {
         })
     }, [])
 
+    const createComment = useCallback((postId, text) => {
+        setPosts((posts) => posts.map((post) => {
+            if (post.id !== postId)
+                return post
+
+            const comments = post.comments || []
+            const maxId = Math.max(...comments.map((comment) => comment.id || 0), 0)
+
+            return {
+                ...post,
+                comments: [
+                    ...comments,
+                    {
+                        id: maxId + 1,
+                        text,
+                        user: {
+                            id: user.id,
+                            login: user.login,
+                            name: user.name
+                        }
+                    }
+                ]
+            }
+        }))
+    }, [user])
+
     const createUser = useCallback((newUser) => {
         setUsers((users) => {
             const maxId = Math.max(...users.map((user) => user.id), 0) + 1
@@ -51,10 +77,12 @@ function App({users: usersData, postsData}) {
                 return (<User users={users}/>)
             case 'post': {
                 const post = posts.find((post) => post.id === selectedPostId)
-                return post ? <Post post={post}/> : <Index posts={posts} onOpenPost={openPost}/>
+                return post
+                    ? <Post post={post} user={user} createComment={createComment}/>
+                    : <Index posts={posts} onOpenPost={openPost}/>
             }
         }
-    }, [users, posts, selectedPostId, createPost, createUser, openPost])
+    }, [users, posts, selectedPostId, user, createPost, createUser, createComment, openPost])
 
     return (
         <div className="App">
