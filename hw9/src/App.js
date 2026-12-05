@@ -8,13 +8,20 @@ import Middle from "./components/Middle/Middle";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
 import User from "./components/Middle/Main/User/User";
+import Post from "./components/Middle/Main/Post/Post";
 
 function App({users: usersData, postsData}) {
 
     const [user, setUser] = useState(null)
     const [page, setPage] = useState('index')
+    const [selectedPostId, setSelectedPostId] = useState(null)
     const [users, setUsers] = useState(usersData)
     const [posts, setPosts] = useState(postsData)
+
+    const openPost = useCallback((postId) => {
+        setSelectedPostId(postId)
+        setPage('post')
+    }, [])
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
@@ -33,7 +40,7 @@ function App({users: usersData, postsData}) {
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
-                return (<Index posts={posts}/>)
+                return (<Index posts={posts} onOpenPost={openPost}/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'register':
@@ -42,8 +49,12 @@ function App({users: usersData, postsData}) {
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
             case 'users':
                 return (<User users={users}/>)
+            case 'post': {
+                const post = posts.find((post) => post.id === selectedPostId)
+                return post ? <Post post={post}/> : <Index posts={posts} onOpenPost={openPost}/>
+            }
         }
-    }, [users, posts, createPost, createUser])
+    }, [users, posts, selectedPostId, createPost, createUser, openPost])
 
     return (
         <div className="App">
@@ -51,6 +62,7 @@ function App({users: usersData, postsData}) {
             <Middle
                 posts={posts}
                 page={getPage(page)}
+                onOpenPost={openPost}
             />
             <Footer usersCount={users.length} postsCount={posts.length}/>
         </div>
