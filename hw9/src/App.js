@@ -19,7 +19,7 @@ function App({users: usersData, postsData}) {
     const createPost = useCallback((post) => {
         setPosts((posts) => {
             const maxId = Math.max(...posts.map((post) => post.id)) + 1
-            return [...posts, {...post, id: maxId}]
+            return [...posts, {...post, id: maxId, comments: []}]
         })
     }, [])
 
@@ -33,7 +33,7 @@ function App({users: usersData, postsData}) {
     const getPage = useCallback((page) => {
         switch (page) {
             case 'index':
-                return (<Index/>)
+                return (<Index posts={posts}/>)
             case 'enter':
                 return (<Enter users={users} setUser={setUser} setPage={setPage}/>)
             case 'register':
@@ -43,7 +43,7 @@ function App({users: usersData, postsData}) {
             case 'users':
                 return (<User users={users}/>)
         }
-    }, [users, createPost, createUser])
+    }, [users, posts, createPost, createUser])
 
     return (
         <div className="App">
