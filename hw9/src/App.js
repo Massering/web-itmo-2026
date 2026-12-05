@@ -7,6 +7,7 @@ import React, {useCallback, useState} from "react";
 import Middle from "./components/Middle/Middle";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
+import User from "./components/Middle/Main/User/User";
 
 function App({users: usersData, postsData}) {
 
@@ -39,6 +40,8 @@ function App({users: usersData, postsData}) {
                 return (<Register users={users} createUser={createUser} setPage={setPage}/>)
             case 'writePost':
                 return (<WritePost createPost={createPost} setPage={setPage}/>)
+            case 'users':
+                return (<User users={users}/>)
         }
     }, [users, createPost, createUser])
 
