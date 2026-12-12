@@ -1,16 +1,21 @@
 import React from 'react';
 
-const Section = ({post}) => {
+const Section = ({post, onOpenPost}) => {
+    const handleClick = (event) => {
+        event.preventDefault()
+        onOpenPost(post.id)
+    }
+
     return (
         <section>
             <div className="header">
-                {post.title}
+                <a href="" onClick={handleClick}>{post.title}</a>
             </div>
-            <div className="body">
+            <div className="body" style={{whiteSpace: 'pre-wrap'}}>
                 {post.text}
             </div>
             <div className="footer">
-                <a href="#">View all</a>
+                <a href="" onClick={handleClick}>View all</a>
             </div>
         </section>
     );

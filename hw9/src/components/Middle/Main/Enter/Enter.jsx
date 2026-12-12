@@ -13,15 +13,18 @@ const Enter = ({users, setUser, setPage}) => {
 
         if (login.trim().length === 0 || password.length === 0) {
             setError('Password or login could not be empty')
+            return
         }
+
         const loggedIn = users.find((user) => user.login === login)
+
         if (!loggedIn){
             setError("Wrong login or password")
         } else {
             setUser(loggedIn)
             setPage('index')
         }
-    }, [])
+    }, [users, setUser, setPage])
 
     return (
         <div className="enter form-box">
@@ -59,7 +62,7 @@ const Enter = ({users, setUser, setPage}) => {
                         </div>
                     </div>
                     {error
-                        ? <div className={'error'}>{error}</div>
+                        ? <div className='error'>{error}</div>
                         : null
                     }
                     <div className="button-field">

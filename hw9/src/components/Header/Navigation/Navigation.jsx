@@ -7,13 +7,17 @@ const Navigation = ({user, setPage}) => {
                 <li>
                     <a href="" onClick={(event) => {
                         event.preventDefault()
+                        setPage('index')
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li><a href="" onClick={(event) => {
+                    event.preventDefault()
+                    setPage('users')
+                }}>Users</a></li>
                 {user
                     ?
                     <li>
-                        <a href="" onClick={(event)=>{
+                        <a href="" onClick={(event) => {
                             event.preventDefault()
                             setPage('writePost')
                         }}>
@@ -22,7 +26,12 @@ const Navigation = ({user, setPage}) => {
                     </li>
                     : null
                 }
-                <li><a href="">Posts</a></li>
+                <li>
+                    <a href="" onClick={(event) => {
+                        event.preventDefault()
+                        setPage('index')
+                    }}>Posts</a>
+                </li>
             </ul>
         </nav>
     );
