@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import Article from "../Article/Article";
+import Comment from "../Comment/Comment";
 
 const Post = ({post, user, createComment}) => {
     const comments = post.comments || []
@@ -25,15 +26,8 @@ const Post = ({post, user, createComment}) => {
 
                 {comments.length === 0
                     ? <div>No comments</div>
-                    : comments.map((comment, index) =>
-                        <div className="comment" key={comment.id || index}>
-                            <div className="comment-information">
-                                {comment.user?.name || comment.author?.name || comment.author || 'Unknown'}
-                            </div>
-                            <div className="comment-text">
-                                {comment.text}
-                            </div>
-                        </div>
+                    : comments.map((comment) =>
+                        <Comment comment={comment} key={comment.id}/>
                     )
                 }
 

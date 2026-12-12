@@ -25,7 +25,7 @@ function App({users: usersData, postsData}) {
 
     const createPost = useCallback((post) => {
         setPosts((posts) => {
-            const maxId = Math.max(...posts.map((post) => post.id)) + 1
+            const maxId = Math.max(...posts.map((post) => post.id), 0) + 1
             return [...posts, {...post, id: maxId, comments: []}]
         })
     }, [])
@@ -36,7 +36,7 @@ function App({users: usersData, postsData}) {
                 return post
 
             const comments = post.comments || []
-            const maxId = Math.max(...comments.map((comment) => comment.id || 0), 0)
+            const maxId = Math.max(...comments.map((comment) => comment.id), 0)
 
             return {
                 ...post,
@@ -78,7 +78,7 @@ function App({users: usersData, postsData}) {
             case 'post': {
                 const post = posts.find((post) => post.id === selectedPostId)
                 return post
-                    ? <Post post={post} user={user} createComment={createComment}/>
+                    ? <Post key={post.id} post={post} user={user} createComment={createComment}/>
                     : <Index posts={posts} onOpenPost={openPost}/>
             }
         }
